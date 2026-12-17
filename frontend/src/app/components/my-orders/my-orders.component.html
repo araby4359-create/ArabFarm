@@ -1,0 +1,10 @@
+<div class="wrap page-box">
+  <h2>طلباتي</h2>
+  <p class="empty" *ngIf="!orders.length">لسه معملتش أي طلب.</p>
+
+  <div class="order" *ngFor="let o of orders">
+    <h3>طلب رقم {{ o.id }} <span class="status">{{ o.status }}</span></h3>
+    <small>{{ o.address }} · {{ o.phone }}</small>
+    <b>الإجمالي: {{ o.totalPrice | number }} EGP</b>
+  </div>
+</div>

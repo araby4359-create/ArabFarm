@@ -1,0 +1,20 @@
+<div class="wrap page-box narrow">
+  <h2>إنشاء حساب جديد</h2>
+  <form #f="ngForm" (ngSubmit)="register()" class="form">
+    <label>الاسم الأول
+      <input name="firstName" [(ngModel)]="user.firstName" required>
+    </label>
+    <label>اسم العائلة
+      <input name="lastName" [(ngModel)]="user.lastName" required>
+    </label>
+    <label>الإيميل
+      <input type="email" name="email" [(ngModel)]="user.email" required email>
+    </label>
+    <label>كلمة السر
+      <input type="password" name="password" [(ngModel)]="user.password" required minlength="4">
+    </label>
+    <p class="err" *ngIf="errorMessage">{{ errorMessage }}</p>
+    <button class="add big" type="submit" [disabled]="f.invalid">إنشاء الحساب</button>
+  </form>
+  <p>عندك حساب؟ <a routerLink="/login">سجّل دخول</a></p>
+</div>

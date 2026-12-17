@@ -1,0 +1,57 @@
+<header class="hdr">
+  <div class="wrap hrow">
+    <button class="circle menuBtn" aria-label="القائمة" (click)="menuOpen = !menuOpen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+
+    <a class="brand" routerLink="/" aria-label="عرب فارم">
+      <img src="assets/logo-mark.svg" width="46" height="46" alt="">
+      <span>عرب فارم<small>Arab Farm</small></span>
+    </a>
+
+    <nav class="mainnav" [class.open]="menuOpen">
+      <div class="has" (mouseenter)="megaOpen = true" (mouseleave)="megaOpen = false">
+        <button class="nl" (click)="megaOpen = !megaOpen">منتجاتنا ▾</button>
+        <div class="mega" [class.show]="megaOpen">
+          <div *ngFor="let c of categories">
+            <a class="mh" (click)="pick(c.code)">{{ c.name }}</a>
+          </div>
+        </div>
+      </div>
+      <a class="nl" (click)="pick('all')">كل المنتجات</a>
+      <a class="nl" *ngIf="authService.isLoggedIn()" routerLink="/my-orders">طلباتي</a>
+      <a class="nl admin" *ngIf="authService.isAdmin()" routerLink="/admin">لوحة التحكم</a>
+    </nav>
+
+    <div class="tools">
+      <span class="phone" dir="ltr">0100 000 0000</span>
+      <button class="circle" aria-label="بحث" (click)="searchOpen = true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      </button>
+
+      <!-- not logged in: go to login page -->
+      <a *ngIf="!authService.isLoggedIn()" class="circle" routerLink="/login" aria-label="تسجيل الدخول">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>
+      </a>
+      <!-- logged in: show the name and a logout button -->
+      <span *ngIf="authService.isLoggedIn()" class="hello">
+        أهلًا {{ authService.getCurrentUser()?.firstName }}
+        <button class="logout" (click)="logout()">خروج</button>
+      </span>
+
+      <a class="circle" routerLink="/cart" aria-label="السلة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 11h11l2-8H6.3"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
+        <b class="cnt">{{ cartService.getCount() }}</b>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="overlay search" *ngIf="searchOpen" (click)="searchOpen = false">
+  <form (click)="$event.stopPropagation()" (ngSubmit)="search(searchText)">
+    <input type="search" name="q" placeholder="ابحث عن منتج..." [(ngModel)]="searchText" aria-label="بحث">
+    <p>طلبات شائعة:
+      <button type="button" *ngFor="let t of popular" (click)="search(t)">{{ t }}</button>
+    </p>
+  </form>
+</div>

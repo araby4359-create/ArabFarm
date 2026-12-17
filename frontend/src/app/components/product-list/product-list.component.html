@@ -1,0 +1,43 @@
+<div class="wrap">
+
+  <!-- Categories (GET /category/get-categories) -->
+  <section class="depts">
+    <h2>الأقسام</h2>
+    <div class="subs">
+      <button class="chip" [class.on]="selectedCategory === 'all'" (click)="pickCategory('all')">كل المنتجات</button>
+      <button *ngFor="let c of categories" class="chip" [class.on]="selectedCategory === c.code" (click)="pickCategory(c.code)">{{ c.name }}</button>
+    </div>
+  </section>
+
+  <!-- Products, one page at a time (pagination) -->
+  <section id="shop" class="shop">
+    <div class="crumb"><a routerLink="/" (click)="pickCategory('all')">الرئيسية</a> / <b>{{ title }}</b></div>
+
+    <div class="toolbar">
+      <div class="per">عرض :
+        <span *ngFor="let n of [6, 12, 24]; let i = index">
+          <span *ngIf="i > 0"> / </span>
+          <button [class.on]="perPage === n" (click)="changePerPage(n)">{{ n }}</button>
+        </span>
+      </div>
+      <div class="views">
+        <button class="vb" [class.on]="columns === 1" aria-label="قائمة" (click)="columns = 1"><i class="lines"></i></button>
+        <button *ngFor="let n of [3, 4, 5]" class="vb" [class.on]="columns === n" [attr.aria-label]="n + ' أعمدة'" (click)="columns = n">{{ n }}</button>
+      </div>
+    </div>
+
+    <p class="note" *ngIf="loading">جاري تحميل المنتجات...</p>
+    <p class="note error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+    <div class="grid" [ngClass]="'c' + columns">
+      <app-product-card *ngFor="let p of products" [product]="p" [list]="columns === 1" (add)="onAdd($event)"></app-product-card>
+      <div class="empty" *ngIf="!loading && !products.length">لا توجد منتجات تطابق بحثك. جرّب كلمة أخرى أو قسمًا آخر.</div>
+    </div>
+
+    <nav class="pager" *ngIf="totalPages > 1" aria-label="الصفحات">
+      <button *ngFor="let n of pages" [class.on]="page === n" (click)="goToPage(n)">{{ n }}</button>
+    </nav>
+  </section>
+</div>
+
+<div class="toast" [class.show]="toast" role="status">{{ toast }}</div>

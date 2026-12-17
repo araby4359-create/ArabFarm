@@ -1,0 +1,4 @@
+.vb { font-weight: 700; color: var(--mut); }
+.vb.on { color: var(--green); }
+.note.error { color: #c8402e; font-weight: 700; }
+.crumb a { cursor: pointer; }

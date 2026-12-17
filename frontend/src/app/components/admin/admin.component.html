@@ -1,0 +1,58 @@
+<div class="wrap page-box">
+  <h2>لوحة التحكم</h2>
+
+  <div class="subs">
+    <button class="chip" [class.on]="tab === 'products'" (click)="tab = 'products'">المنتجات ({{ products.length }})</button>
+    <button class="chip" [class.on]="tab === 'orders'" (click)="tab = 'orders'">الطلبات ({{ orders.length }})</button>
+  </div>
+
+  <p class="ok" *ngIf="message">{{ message }}</p>
+
+  <!-- ============ PRODUCTS ============ -->
+  <div *ngIf="tab === 'products'">
+    <form #f="ngForm" (ngSubmit)="save()" class="form grid-form">
+      <h3>{{ editingId ? 'تعديل المنتج رقم ' + editingId : 'إضافة منتج جديد' }}</h3>
+      <label>الاسم <input name="name" [(ngModel)]="form.name" required></label>
+      <label>القسم
+        <select name="category" [(ngModel)]="selectedCategoryId" required>
+          <option *ngFor="let c of categories" [ngValue]="c.id">{{ c.name }}</option>
+        </select>
+      </label>
+      <label>السعر <input type="number" name="price" [(ngModel)]="form.price" required></label>
+      <div class="actions">
+        <button class="add" type="submit" [disabled]="f.invalid || !selectedCategoryId">{{ editingId ? 'حفظ التعديل' : 'إضافة' }}</button>
+        <button class="rm" type="button" *ngIf="editingId" (click)="cancel()">إلغاء</button>
+      </div>
+    </form>
+
+    <table class="tbl">
+      <tr><th>#</th><th></th><th>الاسم</th><th>القسم</th><th>السعر</th><th></th></tr>
+      <tr *ngFor="let p of products">
+        <td>{{ p.id }}</td>
+        <td><img class="mini" [src]="'assets/products/' + p.id + '.jpg'" alt=""></td>
+        <td>{{ p.name }}</td>
+        <td>{{ $any(p.category).name }}</td>
+        <td>{{ p.price | number }} EGP</td>
+        <td class="nowrap">
+          <button class="rm" (click)="edit(p)">تعديل</button>
+          <button class="rm danger" (click)="delete(p)">حذف</button>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- ============ ORDERS ============ -->
+  <div *ngIf="tab === 'orders'">
+    <p class="empty" *ngIf="!orders.length">لا توجد طلبات حتى الآن.</p>
+    <div class="order" *ngFor="let o of orders">
+      <h3>طلب رقم {{ o.id }} · {{ $any(o.user).firstName }} {{ $any(o.user).lastName }}</h3>
+      <small>{{ o.address }} · {{ o.phone }}</small>
+      <b>الإجمالي: {{ o.totalPrice | number }} EGP</b>
+      <label class="status-select">الحالة:
+        <select [ngModel]="o.status" (ngModelChange)="changeStatus(o, $event)">
+          <option *ngFor="let s of statuses" [value]="s">{{ s }}</option>
+        </select>
+      </label>
+    </div>
+  </div>
+</div>

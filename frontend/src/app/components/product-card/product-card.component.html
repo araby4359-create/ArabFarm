@@ -1,0 +1,20 @@
+<article class="card" [class.list]="list">
+  <div class="thumb">
+    <!-- real photo: assets/products/{id}.jpg (hidden if the product has no photo) -->
+    <img class="photo" *ngIf="!noPhoto" [src]="'assets/products/' + product.id + '.jpg'" [alt]="product.name" (error)="noPhoto = true">
+  </div>
+  <div class="info">
+    <h3>{{ product.name }}</h3>
+    <div class="price">
+      <ins>{{ product.price | number }} EGP</ins>
+    </div>
+    <div class="buy">
+      <div class="qty">
+        <button aria-label="نقص" (click)="quantity = quantity > 1 ? quantity - 1 : 1">-</button>
+        <output>{{ quantity }}</output>
+        <button aria-label="زيادة" (click)="quantity = quantity + 1">+</button>
+      </div>
+      <button class="add" (click)="addToCart()">إضافة إلى السلة</button>
+    </div>
+  </div>
+</article>

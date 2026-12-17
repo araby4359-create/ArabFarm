@@ -1,0 +1,14 @@
+<div class="wrap page-box narrow">
+  <h2>تسجيل الدخول</h2>
+  <form #f="ngForm" (ngSubmit)="login()" class="form">
+    <label>الإيميل
+      <input type="email" name="email" [(ngModel)]="email" required>
+    </label>
+    <label>كلمة السر
+      <input type="password" name="password" [(ngModel)]="password" required>
+    </label>
+    <p class="err" *ngIf="errorMessage">{{ errorMessage }}</p>
+    <button class="add big" type="submit" [disabled]="f.invalid">دخول</button>
+  </form>
+  <p>معندكش حساب؟ <a routerLink="/register">اعمل حساب جديد</a></p>
+</div>

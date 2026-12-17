@@ -1,0 +1,6 @@
+.nl, .mh { cursor: pointer; }
+.nl.admin { color: #c8402e; }
+.hello { font-weight: 700; color: var(--green); white-space: nowrap; display: flex; align-items: center; gap: 6px; }
+.logout { border: 1px solid var(--line); background: #fff; border-radius: 20px; padding: 2px 12px; font-size: 15px; }
+a.circle { display: inline-grid; place-items: center; }
+@media (max-width: 640px) { .hello { display: none; } }

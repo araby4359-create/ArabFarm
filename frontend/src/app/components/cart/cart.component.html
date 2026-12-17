@@ -1,0 +1,41 @@
+<div class="wrap page-box">
+  <h2>سلة التسوق</h2>
+
+  <p class="ok" *ngIf="message">{{ message }} <a routerLink="/my-orders">عرض طلباتي</a></p>
+
+  <div *ngIf="!message">
+    <p class="empty" *ngIf="!cartService.items.length">لا توجد منتجات في السلة. <a routerLink="/">ابدأ التسوق</a></p>
+
+    <table class="tbl" *ngIf="cartService.items.length">
+      <tr><th></th><th>المنتج</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th><th></th></tr>
+      <tr *ngFor="let item of cartService.items">
+        <td><img class="mini" [src]="'assets/products/' + item.product.id + '.jpg'" alt=""></td>
+        <td>{{ item.product.name }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>{{ item.product.price | number }} EGP</td>
+        <td>{{ item.quantity * item.product.price | number }} EGP</td>
+        <td><button class="rm" (click)="cartService.remove(item.product.id)">حذف</button></td>
+      </tr>
+    </table>
+
+    <div *ngIf="cartService.items.length" class="checkout">
+      <div class="tot"><span>الإجمالي</span><span>{{ cartService.getTotal() | number }} EGP</span></div>
+
+      <form *ngIf="authService.isLoggedIn()" #f="ngForm" (ngSubmit)="checkout()" class="form">
+        <label>رقم الموبايل
+          <input name="phone" [(ngModel)]="phone" required>
+        </label>
+        <label>العنوان
+          <input name="address" [(ngModel)]="address" required>
+        </label>
+        <p class="hint">الدفع عند الاستلام</p>
+        <button class="add big" type="submit" [disabled]="f.invalid">إتمام الطلب</button>
+      </form>
+
+      <p *ngIf="!authService.isLoggedIn()">
+        لازم <a routerLink="/login">تسجّل دخول</a> الأول علشان تكمّل الطلب.
+      </p>
+      <p class="err" *ngIf="errorMessage">{{ errorMessage }}</p>
+    </div>
+  </div>
+</div>
